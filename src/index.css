@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+    margin: 0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-300;
+  }
+}
+
+@layer components {
+  .module-title {
+    @apply text-2xl font-bold text-gray-900 tracking-tight;
+  }
+
+  .module-subtitle {
+    @apply text-sm text-gray-500 mt-1;
+  }
+
+  .section-title {
+    @apply text-xs font-bold text-gray-400 uppercase tracking-widest;
+  }
+
+  .insight-block {
+    @apply p-4 rounded-lg border-l-4 bg-opacity-50;
+  }
+
+  .insight-block.critical {
+    @apply border-red-500 bg-red-50;
+  }
+
+  .insight-block.warning {
+    @apply border-amber-500 bg-amber-50;
+  }
+
+  .insight-block.positive {
+    @apply border-emerald-500 bg-emerald-50;
+  }
+
+  .insight-block.info {
+    @apply border-blue-500 bg-blue-50;
+  }
+
+  /* Premium card base */
+  .card {
+    @apply bg-white rounded-xl border border-gray-200;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+    transition: box-shadow 0.15s ease, transform 0.1s ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05);
+  }
+}
+
+/* Page entrance animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeInUp 0.25s ease-out both;
+}
+
+/* Stagger children for page sections */
+.page-enter > * {
+  animation: fadeInUp 0.25s ease-out both;
+}
+
+.page-enter > *:nth-child(1) { animation-delay: 0ms; }
+.page-enter > *:nth-child(2) { animation-delay: 40ms; }
+.page-enter > *:nth-child(3) { animation-delay: 80ms; }
+.page-enter > *:nth-child(4) { animation-delay: 120ms; }
+.page-enter > *:nth-child(5) { animation-delay: 160ms; }
+.page-enter > *:nth-child(6) { animation-delay: 200ms; }
+
+/* Recharts custom styles */
+.recharts-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+}
+
+.recharts-legend-item-text {
+  font-size: 11px !important;
+  color: #6b7280 !important;
+}
+
+.recharts-tooltip-wrapper {
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.10));
+}
+
+/* Number rendering */
+.font-data {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Sidebar gradient divider */
+.sidebar-phase-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #374151;
+  padding: 0 8px;
+  margin: 8px 0 4px;
+}
+
+/* Premium narrative banner */
+.narrative-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  border: 1px solid rgba(99,102,241,0.3);
+}
